@@ -3,6 +3,9 @@ import java.sql.SQLException;
 import java.time.LocalTime;
 import java.util.List;
 import java.util.NoSuchElementException;
+// Main entry point of the AetherCare application.
+
+// Initializes database services and starts the application menu
 
 /** Entry point: role menu -> sign in / sign up -> role portal. */
 public class AetherCareApp {
