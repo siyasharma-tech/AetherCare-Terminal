@@ -28,12 +28,6 @@ class Appointment implements Comparable<Appointment> {
 
     long getId() { return id; }
 
-    long getPatientId() { return patientId; }
-
-    long getDoctorId() { return doctorId; }
-
-    String getPatientName() { return patientName; }
-
     String getDoctorName() { return doctorName; }
 
     LocalDate getDate() { return date; }
@@ -41,8 +35,6 @@ class Appointment implements Comparable<Appointment> {
     LocalTime getTime() { return time; }
 
     String getReason() { return reason; }
-
-    String getStatus() { return status; }
 
     boolean isConfirmed() { return "Confirmed".equals(status); }
 
