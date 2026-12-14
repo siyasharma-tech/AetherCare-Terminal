@@ -26,6 +26,10 @@ final class DateUtil {
         return dayName(date) + " " + date.format(DATE_FORMAT);
     }
 
+    /**
+ * Formats a time value using the 24-hour HH:mm pattern.
+ */
+
     static String formatTime(LocalTime time) {
         return time.format(TIME_FORMAT);
     }
