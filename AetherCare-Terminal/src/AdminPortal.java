@@ -33,7 +33,6 @@ class AdminPortal extends Portal {
             System.out.println(" 5. Delete cancelled appointments");
             System.out.println(" 6. Remove a doctor");
             System.out.println(" 7. View the notification log");
-            System.out.println(" 8. Run the multithreading demo");
             System.out.println(" 0. Sign out");
             String choice = in.ask("Choose");
             try {
@@ -60,15 +59,11 @@ class AdminPortal extends Portal {
                     case "7":
                         viewLog();
                         break;
-                    case "8":
-                        ConcurrencyDemo.run();
-                        remember("Ran the multithreading demo");
-                        break;
                     case "0":
                         running = false;
                         break;
                     default:
-                        System.out.println("Choose an option from 0 to 8.");
+                        System.out.println("Choose an option from 0 to 7.");
                 }
             } catch (InvalidInputException error) {
                 System.out.println(error.getMessage());
@@ -76,9 +71,6 @@ class AdminPortal extends Portal {
                 System.out.println("Database problem: " + error.getMessage());
             } catch (IOException error) {
                 System.out.println("File problem: " + error.getMessage());
-            } catch (InterruptedException error) {
-                Thread.currentThread().interrupt();
-                running = false;
             }
         }
         printSessionSummary();

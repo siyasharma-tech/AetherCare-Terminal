@@ -55,8 +55,8 @@ The patient only picks numbers.
 | Collections: ArrayList, LinkedList, HashSet, LinkedHashSet, TreeSet, HashMap, TreeMap, Queue/Deque/PriorityQueue | `DoctorDao`, `Validator` (TreeSet, HashSet), `PatientPortal` (LinkedHashSet), `NotificationQueue` (LinkedList as Queue), `Portal` (ArrayDeque), `DoctorPortal` (PriorityQueue), `AppointmentDao.countByStatus` (TreeMap) |
 | Iterator / ListIterator | `PatientPortal.cancelAppointment`, `Display.printDoctors` |
 | Comparable / Comparator, sorting | `Doctor`, `Appointment`, `Collections.sort` |
-| Multithreading: Thread/Runnable, start/run/sleep/join/interrupt, states, priorities, daemon | `ConcurrencyDemo` (admin option 8), `NotificationWorker`, `AetherCareApp.main` |
-| Synchronization, race conditions, intrinsic locks | `BookingService.book`, `ConcurrencyDemo` |
+| Multithreading: Thread/Runnable, start/run/sleep/join/interrupt, states, priorities, daemon | `NotificationWorker`, `AetherCareApp.main` |
+| Synchronization, race conditions, intrinsic locks | `BookingService.book`, `NotificationQueue` |
 | wait / notify / notifyAll, producer-consumer | `NotificationQueue` |
 | JDBC: DriverManager, Connection, PreparedStatement, executeQuery/executeUpdate, ResultSet, CRUD | `Database`, `UserDao`, `DoctorDao`, `PatientDao`, `AppointmentDao` |
 | Lambda, functional interfaces, method references, Stream API (filter, map, sorted, distinct) | `PatientPortal.browseDoctors` / `bookAppointment`, `AdminPortal.viewAppointments`, `Doctor` comparators |
