@@ -45,6 +45,8 @@ class BookingService {
         return id;
     }
 
+    // Handles appointment cancellation for the requesting patient.
+    
     boolean cancel(Appointment appointment, Patient patient) throws SQLException {
         boolean done = appointments.cancel(appointment.getId(), patient.getId());
         if (done) {
