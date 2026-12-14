@@ -1,0 +1,6 @@
+out/
+*.class
+mysql-connector-j-*.jar
+.env
+.env.*
+!.env.example
