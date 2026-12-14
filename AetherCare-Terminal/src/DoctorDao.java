@@ -11,6 +11,8 @@ import java.util.Map;
 
 /** CRUD for doctors and their regular times. */
 class DoctorDao {
+    private static final String DOCTOR_COLUMNS =
+            "id, username, full_name, specialty, experience_years, fee, rating, available";
 
     static Doctor readDoctor(ResultSet rows) throws SQLException {
         return new Doctor(rows.getLong("id"), rows.getString("username"), rows.getString("full_name"),
@@ -20,8 +22,7 @@ class DoctorDao {
 
     /** READ: every doctor with their regular times, sorted by name. */
     List<Doctor> findAll() throws SQLException {
-        String doctorSql = "SELECT id, username, full_name, specialty, experience_years, fee, rating, available "
-                + "FROM doctors ORDER BY full_name";
+        String doctorSql = "SELECT " + DOCTOR_COLUMNS + " FROM doctors ORDER BY full_name";
         String slotSql = "SELECT doctor_id, slot_time FROM doctor_slots ORDER BY slot_time";
         List<Doctor> doctors = new ArrayList<>();
         Map<Long, List<LocalTime>> slotsByDoctor = new HashMap<>();
@@ -36,12 +37,9 @@ class DoctorDao {
                  ResultSet rows = statement.executeQuery()) {
                 while (rows.next()) {
                     long doctorId = rows.getLong("doctor_id");
-                    List<LocalTime> times = slotsByDoctor.get(doctorId);
-                    if (times == null) {
-                        times = new ArrayList<>();
-                        slotsByDoctor.put(doctorId, times);
-                    }
-                    times.add(rows.getTime("slot_time").toLocalTime());
+                    slotsByDoctor
+                            .computeIfAbsent(doctorId, key -> new ArrayList<>())
+                            .add(rows.getTime("slot_time").toLocalTime());
                 }
             }
         }
@@ -54,13 +52,35 @@ class DoctorDao {
         return doctors;
     }
 
+    /** READ: one doctor by ID along with their regular times. */
     Doctor findById(long id) throws SQLException, InvalidInputException {
-        for (Doctor doctor : findAll()) {
-            if (doctor.getId() == id) {
-                return doctor;
+        String doctorSql = "SELECT " + DOCTOR_COLUMNS + " FROM doctors WHERE id = ?";
+        String slotSql = "SELECT slot_time FROM doctor_slots WHERE doctor_id = ? ORDER BY slot_time";
+        try (Connection connection = Database.connect()) {
+            Doctor doctor = null;
+            try (PreparedStatement statement = connection.prepareStatement(doctorSql)) {
+                statement.setLong(1, id);
+                try (ResultSet rows = statement.executeQuery()) {
+                    if (rows.next()) {
+                        doctor = readDoctor(rows);
+                    }
+                }
             }
+            if (doctor == null) {
+                throw new InvalidInputException("This doctor account no longer exists.");
+            }
+            List<LocalTime> slots = new ArrayList<>();
+            try (PreparedStatement statement = connection.prepareStatement(slotSql)) {
+                statement.setLong(1, id);
+                try (ResultSet rows = statement.executeQuery()) {
+                    while (rows.next()) {
+                        slots.add(rows.getTime("slot_time").toLocalTime());
+                    }
+                }
+            }
+            doctor.setSlots(slots);
+            return doctor;
         }
-        throw new InvalidInputException("This doctor account no longer exists.");
     }
 
     /** CREATE: a new regular time. */
