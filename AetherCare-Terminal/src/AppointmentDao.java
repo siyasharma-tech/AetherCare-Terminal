@@ -14,6 +14,11 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 
+// Stores appointment details in the MySQL database.
+
+// PreparedStatement helps prevent SQL injection attacks.
+
+
 /** CRUD for appointments. Every query uses PreparedStatement parameters (no string-built SQL values). */
 class AppointmentDao {
     private static final String SELECT_BASE =
