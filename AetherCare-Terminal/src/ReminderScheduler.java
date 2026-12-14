@@ -22,6 +22,7 @@ class ReminderScheduler {
                 appointmentDao.findByPatient(patientId);
 
         LocalDateTime now = LocalDateTime.now();
+        boolean found = false;
 
         for (Appointment appointment : appointments) {
 
@@ -43,6 +44,7 @@ class ReminderScheduler {
                     ).toMinutes();
 
             if (minutesRemaining <= 24 * 60) {
+                found = true;
 
                 System.out.println(
                         "\nSMART REMINDER"
@@ -115,6 +117,9 @@ class ReminderScheduler {
                     Thread.currentThread().interrupt();
                 }
             }
+        }
+        if (!found) {
+            System.out.println("No upcoming appointments in the next 24 hours.");
         }
     }
 
